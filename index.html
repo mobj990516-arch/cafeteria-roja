@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body id="top">
   <div class="announcement">
     <span class="announcement__sparkle" aria-hidden="true">✳</span>
     Café rico, pan recién hecho y cero prisa.
@@ -267,8 +267,37 @@
 </button>
 
 </div>
-    </div>checkout
+
   </aside>
+  <dialog class="order-dialog" id="orderDialog">
+  <div class="order-dialog__content">
+    <p class="eyebrow">REVISA TU PEDIDO</p>
+    <h2>Resumen de compra</h2>
+
+    <p id="orderNumber" class="order-number"></p>
+
+    <div id="orderSummary" class="order-summary"></div>
+
+    <div class="order-total">
+      <span>Total</span>
+      <strong id="orderTotal">$0</strong>
+    </div>
+
+    <p class="order-question">
+      ¿Deseas confirmar este pedido?
+    </p>
+
+    <div class="order-actions">
+      <button type="button" class="button button--cream" id="cancelOrder">
+        Seguir comprando
+      </button>
+
+      <button type="button" class="button button--red" id="confirmOrder">
+        Confirmar pedido
+      </button>
+    </div>
+  </div>
+</dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

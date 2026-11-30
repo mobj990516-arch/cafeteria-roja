@@ -24,7 +24,14 @@ let activeCategory = "Todos";
 let searchTerm = "";
 let cart = new Map();
 let toastTimer;
+let pendingOrder = null;
 
+const orderDialog = document.querySelector("#orderDialog");
+const orderNumber = document.querySelector("#orderNumber");
+const orderSummary = document.querySelector("#orderSummary");
+const orderTotal = document.querySelector("#orderTotal");
+const confirmOrderButton = document.querySelector("#confirmOrder");
+const cancelOrderButton = document.querySelector("#cancelOrder");
 document.querySelector("#currentYear").textContent = new Date().getFullYear();
 
 async function loadMenu() {
@@ -207,79 +214,108 @@ document.querySelectorAll('input[name="paymentMethod"]').forEach(input => {
 checkoutButton.addEventListener("click", () => {
   if (cart.size === 0) return;
 
-  // Obtener el método de pago seleccionado
   const paymentMethod = document.querySelector(
     'input[name="paymentMethod"]:checked'
   )?.value;
 
-  // Obtener el método de entrega seleccionado
   const deliveryMethod = document.querySelector(
     'input[name="deliveryMethod"]:checked'
   )?.value;
+
+  const customerName = document.querySelector("#customerName").value.trim();
+  const customerPhone = document.querySelector("#customerPhone").value.trim();
+  const customerNotes = document.querySelector("#customerNotes").value.trim();
 
   if (!paymentMethod || !deliveryMethod) {
     showToast("Selecciona un método de pago y entrega.");
     return;
   }
 
- 
-const customerName = document.querySelector("#customerName").value.trim();
-const customerPhone = document.querySelector("#customerPhone").value.trim();
-const customerNotes = document.querySelector("#customerNotes").value.trim();
+  if (!customerName) {
+    showToast("Escribe tu nombre completo.");
+    return;
+  }
 
-if (!customerName) {
-  showToast("Escribe tu nombre completo.");
-  return;
-}
+  if (!/^\d{10}$/.test(customerPhone)) {
+    showToast("Ingresa un teléfono válido de 10 dígitos.");
+    return;
+  }
 
-if (!/^\d{10}$/.test(customerPhone)) {
-  showToast("Ingresa un teléfono válido de 10 dígitos.");
-  return;
-}
- 
-
-  // Preparar información del pedido
-const pedido = {
-  cliente: {
-    nombre: customerName,
-    telefono: customerPhone,
-    indicaciones: customerNotes
-  },
-  productos: [...cart.entries()].map(([id, quantity]) => {
+  const productos = [...cart.entries()].map(([id, quantity]) => {
     const item = menuItems.find(product => product.id === id);
 
     return {
       nombre: item.name,
       precio: item.price,
-      cantidad: quantity
+      cantidad: quantity,
+      importe: item.price * quantity
     };
-  }),
-  metodoPago: paymentMethod,
-  entrega: deliveryMethod,
+  });
 
-  total: [...cart.entries()].reduce((total, [id, quantity]) => {
-    const item = menuItems.find(product => product.id === id);
-    return total + (item ? item.price * quantity : 0);
-  }, 0)
-};
+  const total = productos.reduce((sum, product) => {
+    return sum + product.importe;
+  }, 0);
 
-console.log("Pedido generado:", pedido);
+  const numeroPedido =
+    "RT-" + Date.now().toString().slice(-8);
 
-  let mensajePago = "";
+  pendingOrder = {
+    numero: numeroPedido,
+    cliente: {
+      nombre: customerName,
+      telefono: customerPhone,
+      indicaciones: customerNotes
+    },
+    productos,
+    metodoPago: paymentMethod,
+    entrega: deliveryMethod,
+    total
+  };
 
-  if (paymentMethod === "efectivo") {
-    mensajePago = "Pago en efectivo al recoger.";
-  } else if (paymentMethod === "transferencia") {
-    mensajePago = "Método seleccionado: transferencia bancaria.";
-  } else if (paymentMethod === "mercadopago") {
-    mensajePago = "Método seleccionado: Mercado Pago.";
-  }
+  // Mostrar número de pedido
+  orderNumber.textContent = `Número de pedido: ${pendingOrder.numero}`;
 
-  showToast(mensajePago + " Pedido de demostración.");
+  // Mostrar productos y cantidades
+  orderSummary.innerHTML = pendingOrder.productos.map(product => `
+    <div class="order-summary__item">
+      <div>
+        <strong>${escapeHTML(product.nombre)}</strong>
+        <small>${product.cantidad} × ${money.format(product.precio)}</small>
+      </div>
+      <strong>${money.format(product.importe)}</strong>
+    </div>
+  `).join("");
+
+  // Mostrar total
+  orderTotal.textContent = money.format(pendingOrder.total);
+
+  // Abrir ventana de confirmación
+  orderDialog.showModal();
+});
+
+
+// Si el cliente cancela, conserva el carrito
+cancelOrderButton.addEventListener("click", () => {
+  orderDialog.close();
+});
+
+// Vaciar el carrito solamente después de confirmar
+confirmOrderButton.addEventListener("click", () => {
+  if (!pendingOrder) return;
+
+  console.log("Pedido confirmado:", pendingOrder);
+
+  const numero = pendingOrder.numero;
 
   cart.clear();
   renderCart();
+
+  pendingOrder = null;
+  orderDialog.close();
+
   setCartOpen(false);
+
+  showToast(`¡Pedido ${numero} confirmado! Es una demostración.`);
 });
 
 loadMenu();
