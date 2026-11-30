@@ -521,6 +521,44 @@ blockquote em { color: var(--red); }
   flex-shrink: 0;
 }
 
+
+.customer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.customer-form label {
+    color: var(--red-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.customer-form input,
+.customer-form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    outline: none;
+}
+
+.customer-form input:focus,
+.customer-form textarea:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(159,45,43,.10);
+}
+
+.customer-form textarea {
+    resize: vertical;
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

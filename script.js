@@ -222,22 +222,48 @@ checkoutButton.addEventListener("click", () => {
     return;
   }
 
+ 
+const customerName = document.querySelector("#customerName").value.trim();
+const customerPhone = document.querySelector("#customerPhone").value.trim();
+const customerNotes = document.querySelector("#customerNotes").value.trim();
+
+if (!customerName) {
+  showToast("Escribe tu nombre completo.");
+  return;
+}
+
+if (!/^\d{10}$/.test(customerPhone)) {
+  showToast("Ingresa un teléfono válido de 10 dígitos.");
+  return;
+}
+ 
+
   // Preparar información del pedido
-  const pedido = {
-    productos: [...cart.entries()].map(([id, quantity]) => {
-      const item = menuItems.find(product => product.id === id);
+const pedido = {
+  cliente: {
+    nombre: customerName,
+    telefono: customerPhone,
+    indicaciones: customerNotes
+  },
+  productos: [...cart.entries()].map(([id, quantity]) => {
+    const item = menuItems.find(product => product.id === id);
 
-      return {
-        nombre: item.name,
-        precio: item.price,
-        cantidad: quantity
-      };
-    }),
-    metodoPago: paymentMethod,
-    entrega: deliveryMethod
-  };
+    return {
+      nombre: item.name,
+      precio: item.price,
+      cantidad: quantity
+    };
+  }),
+  metodoPago: paymentMethod,
+  entrega: deliveryMethod,
 
-  console.log("Pedido generado:", pedido);
+  total: [...cart.entries()].reduce((total, [id, quantity]) => {
+    const item = menuItems.find(product => product.id === id);
+    return total + (item ? item.price * quantity : 0);
+  }, 0)
+};
+
+console.log("Pedido generado:", pedido);
 
   let mensajePago = "";
 
