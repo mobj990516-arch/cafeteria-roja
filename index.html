@@ -175,10 +175,44 @@
     </div>
     <div class="cart-lines" id="cartLines"><p class="empty-cart">Tu carrito está vacío.<br><span>El café perfecto te está esperando.</span></p></div>
     <div class="drawer-footer">
+       <!-- Métodos de pago -->
+  <div class="checkout-options">
+
+    <h3>Método de pago</h3>
+    <p>Selecciona cómo deseas pagar tu pedido.</p>
+
+    <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="efectivo" checked>
+      <span> Efectivo al recoger</span>
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="transferencia">
+      <span> Transferencia bancaria</span>
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="mercadopago">
+      <span> Tarjeta / Mercado Pago</span>
+    </label>
+
+    <h3>Entrega del pedido</h3>
+
+    <label class="payment-option">
+      <input type="radio" name="deliveryMethod" value="recoger" checked>
+      <span> Recoger en cafetería</span>
+    </label>
+
+    <p class="checkout-note">
+      Tu pedido estará disponible para recoger en la cafetería.
+    </p>
+
+  </div>
+
       <div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
       <p class="drawer-note">El pedido es una demostración; no se realizará ningún cobro.</p>
-      <button class="button button--red checkout-button" id="checkoutButton" type="button" disabled>Continuar <span aria-hidden="true">→</span></button>
-    </div>
+      <button class="button button--red -button" id="checkoutButton" type="button" disabled>Continuar <span aria-hidden="true">→</span></button>
+    </div>checkout
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
