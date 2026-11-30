@@ -194,9 +194,63 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && cartDrawer.classList.contains("is-open")) setCartOpen(false);
 });
 
+// Mostrar datos de transferencia cuando se seleccionen
+const transferDetails = document.getElementById("transferDetails");
+
+document.querySelectorAll('input[name="paymentMethod"]').forEach(input => {
+  input.addEventListener("change", () => {
+    transferDetails.hidden = input.value !== "transferencia";
+  });
+});
+
+
 checkoutButton.addEventListener("click", () => {
   if (cart.size === 0) return;
-  showToast("Tu pedido de muestra está listo. ¡Gracias por visitar Roja Taza!");
+
+  // Obtener el método de pago seleccionado
+  const paymentMethod = document.querySelector(
+    'input[name="paymentMethod"]:checked'
+  )?.value;
+
+  // Obtener el método de entrega seleccionado
+  const deliveryMethod = document.querySelector(
+    'input[name="deliveryMethod"]:checked'
+  )?.value;
+
+  if (!paymentMethod || !deliveryMethod) {
+    showToast("Selecciona un método de pago y entrega.");
+    return;
+  }
+
+  // Preparar información del pedido
+  const pedido = {
+    productos: [...cart.entries()].map(([id, quantity]) => {
+      const item = menuItems.find(product => product.id === id);
+
+      return {
+        nombre: item.name,
+        precio: item.price,
+        cantidad: quantity
+      };
+    }),
+    metodoPago: paymentMethod,
+    entrega: deliveryMethod
+  };
+
+  console.log("Pedido generado:", pedido);
+
+  let mensajePago = "";
+
+  if (paymentMethod === "efectivo") {
+    mensajePago = "Pago en efectivo al recoger.";
+  } else if (paymentMethod === "transferencia") {
+    mensajePago = "Método seleccionado: transferencia bancaria.";
+  } else if (paymentMethod === "mercadopago") {
+    mensajePago = "Método seleccionado: Mercado Pago.";
+  }
+
+  showToast(mensajePago + " Pedido de demostración.");
+
   cart.clear();
   renderCart();
   setCartOpen(false);

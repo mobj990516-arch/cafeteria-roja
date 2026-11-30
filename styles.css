@@ -249,7 +249,24 @@ blockquote em { color: var(--red); }
 .drawer-backdrop { position: fixed; z-index: 40; inset: 0; background: rgba(36,20,16,.48); opacity: 0; transition: opacity .25s; }
 .drawer-backdrop:not([hidden]) { display: block; }
 .drawer-backdrop.is-visible { opacity: 1; }
-.cart-drawer { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; display: flex; width: min(430px, 100%); flex-direction: column; padding: 27px 25px 22px; background: #fffaf4; box-shadow: -15px 0 45px rgba(36,20,16,.16); transform: translateX(105%); transition: transform .32s cubic-bezier(.2,.75,.25,1); }
+.cart-drawer {
+  position: fixed;
+  z-index: 41;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: min(430px, 100%);
+  flex-direction: column;
+  padding: 27px 25px 22px;
+  background: #fffaf4;
+  box-shadow: -15px 0 45px rgba(36,20,16,.16);
+  transform: translateX(105%);
+  transition: transform .32s cubic-bezier(.2,.75,.25,1);
+
+  /* Permitir desplazamiento vertical */
+  overflow-y: auto;
+}
 .cart-drawer.is-open { transform: translateX(0); }
 .drawer-header { display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .drawer-header .eyebrow { margin-bottom: 8px; font-size: 8px; }
@@ -471,7 +488,38 @@ blockquote em { color: var(--red); }
   outline: 2px solid var(--red-light);
   outline-offset: 2px;
 }
+/* Datos simulados de transferencia */
+.transfer-details {
+  margin: 10px 0 15px;
+  padding: 12px;
+  background: #fff;
+  border: 1px dashed var(--red);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+}
 
+.transfer-details p {
+  margin: 4px 0;
+}
+
+.transfer-details small {
+  color: var(--red-dark);
+  font-weight: 600;
+}
+
+.drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkout-button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  flex-shrink: 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }

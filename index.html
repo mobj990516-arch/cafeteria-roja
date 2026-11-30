@@ -190,6 +190,15 @@
       <input type="radio" name="paymentMethod" value="transferencia">
       <span> Transferencia bancaria</span>
     </label>
+  <!-- AQUÍ VAN LOS DATOS DE TRANSFERENCIA -->
+  <div id="transferDetails" class="transfer-details" hidden>
+    <p><strong>Datos de transferencia (simulados)</strong></p>
+    <p>Banco: Banco de Prueba</p>
+    <p>Beneficiario: ROJA TAZA</p>
+    <p>Cuenta: 0000000000</p>
+    <p>CLABE: 000000000000000000</p>
+    <small>Estos datos son ficticios. No realices transferencias.</small>
+  </div>
 
     <label class="payment-option">
       <input type="radio" name="paymentMethod" value="mercadopago">
@@ -209,9 +218,25 @@
 
   </div>
 
-      <div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
-      <p class="drawer-note">El pedido es una demostración; no se realizará ningún cobro.</p>
-      <button class="button button--red -button" id="checkoutButton" type="button" disabled>Continuar <span aria-hidden="true">→</span></button>
+      <div class="subtotal-row">
+  <span>Subtotal</span>
+  <strong id="cartSubtotal">$0</strong>
+</div>
+
+<p class="drawer-note">
+  El pedido es una demostración; no se realizará ningún cobro.
+</p>
+
+<button
+  class="button button--red checkout-button"
+  id="checkoutButton"
+  type="button"
+  disabled
+>
+  Continuar <span aria-hidden="true">→</span>
+</button>
+
+</div>
     </div>checkout
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
