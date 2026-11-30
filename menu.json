@@ -1,0 +1,68 @@
+[
+  {
+    "id": "espresso-bruma",
+    "name": "Espresso Bruma",
+    "category": "Café caliente",
+    "description": "Corto, intenso y con notas de cacao y caramelo.",
+    "price": 48,
+    "rating": "4.9",
+    "badge": "El favorito",
+    "image": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=82",
+    "imageAlt": "Espresso servido en una taza de cerámica"
+  },
+  {
+    "id": "latte-miel",
+    "name": "Latte de miel",
+    "category": "Café caliente",
+    "description": "Espresso doble, leche sedosa y un toque de miel.",
+    "price": 72,
+    "rating": "4.8",
+    "badge": "",
+    "image": "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=82",
+    "imageAlt": "Latte con arte de espuma en una taza"
+  },
+  {
+    "id": "cold-brew-naranja",
+    "name": "Cold brew naranja",
+    "category": "Bebidas frías",
+    "description": "Café infusionado en frío con naranja y mucho hielo.",
+    "price": 78,
+    "rating": "4.9",
+    "badge": "Refrescante",
+    "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=82",
+    "imageAlt": "Café frío con hielo servido en vaso"
+  },
+  {
+    "id": "chai-canela",
+    "name": "Chai con canela",
+    "category": "Bebidas calientes",
+    "description": "Té negro, especias suaves y espuma cremosa.",
+    "price": 68,
+    "rating": "4.7",
+    "badge": "",
+    "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=900&q=82",
+    "imageAlt": "Té chai especiado servido caliente"
+  },
+  {
+    "id": "croissant-mantequilla",
+    "name": "Croissant de mantequilla",
+    "category": "Panadería",
+    "description": "Hojaldrado, doradito y horneado cada mañana.",
+    "price": 55,
+    "rating": "4.9",
+    "badge": "Recién hecho",
+    "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=82",
+    "imageAlt": "Croissants dorados recién horneados"
+  },
+  {
+    "id": "panque-naranja",
+    "name": "Panqué de naranja",
+    "category": "Panadería",
+    "description": "Suave, cítrico y perfecto para acompañar tu café.",
+    "price": 49,
+    "rating": "4.8",
+    "badge": "",
+    "image": "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=900&q=82",
+    "imageAlt": "Rebanada de panqué dulce servida en un plato"
+  }
+]
