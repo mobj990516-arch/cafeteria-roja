@@ -245,22 +245,19 @@ checkoutButton.addEventListener("click", () => {
     const item = menuItems.find(product => product.id === id);
 
     return {
-      nombre: item.name,
-      precio: item.price,
-      cantidad: quantity,
-      importe: item.price * quantity
+        id: id,
+        nombre: item.name,
+        precio: item.price,
+        cantidad: quantity,
+        importe: item.price * quantity
     };
-  });
+});
 
   const total = productos.reduce((sum, product) => {
     return sum + product.importe;
   }, 0);
 
-  const numeroPedido =
-    "RT-" + Date.now().toString().slice(-8);
-
   pendingOrder = {
-    numero: numeroPedido,
     cliente: {
       nombre: customerName,
       telefono: customerPhone,
@@ -273,7 +270,7 @@ checkoutButton.addEventListener("click", () => {
   };
 
   // Mostrar número de pedido
-  orderNumber.textContent = `Número de pedido: ${pendingOrder.numero}`;
+  orderNumber.textContent = "Pedido listo para confirmar";
 
   // Mostrar productos y cantidades
   orderSummary.innerHTML = pendingOrder.productos.map(product => `
@@ -300,22 +297,74 @@ cancelOrderButton.addEventListener("click", () => {
 });
 
 // Vaciar el carrito solamente después de confirmar
-confirmOrderButton.addEventListener("click", () => {
-  if (!pendingOrder) return;
 
-  console.log("Pedido confirmado:", pendingOrder);
+confirmOrderButton.addEventListener("click", async () => {
 
-  const numero = pendingOrder.numero;
+    if (!pendingOrder) return;
 
-  cart.clear();
-  renderCart();
+    confirmOrderButton.disabled = true;
 
-  pendingOrder = null;
-  orderDialog.close();
+    try {
 
-  setCartOpen(false);
+        const datosPedido = {
+            cliente: pendingOrder.cliente,
+            metodoPago: pendingOrder.metodoPago,
+            entrega: pendingOrder.entrega,
 
-  showToast(`¡Pedido ${numero} confirmado! Es una demostración.`);
+            productos: pendingOrder.productos.map(producto => ({
+                id: producto.id,
+                cantidad: producto.cantidad
+            }))
+        };
+
+        const respuesta = await fetch(
+            "../backend/registrar_pedido.php",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(datosPedido)
+            }
+        );
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok || !resultado.exito) {
+            throw new Error(
+                resultado.mensaje || "No se pudo registrar el pedido."
+            );
+        }
+
+        const numero = "RT-" +
+            String(resultado.id_pedido).padStart(6, "0");
+
+        // Vaciar carrito después de guardar correctamente
+        cart.clear();
+        renderCart();
+
+        pendingOrder = null;
+        orderDialog.close();
+
+        setCartOpen(false);
+
+        showToast(`¡Pedido ${numero} registrado correctamente!`);
+
+    } catch (error) {
+
+        console.error("Error al registrar pedido:", error);
+
+        showToast(
+            error.message || "Ocurrió un error al registrar el pedido."
+        );
+
+    } finally {
+
+        confirmOrderButton.disabled = false;
+
+    }
+
 });
+
 
 loadMenu();
