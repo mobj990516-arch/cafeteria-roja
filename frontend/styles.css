@@ -728,3 +728,201 @@ blockquote em { color: var(--red); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+/*  */
+/* =========================================
+   RED COFFEE - MEJORA DEL CARRITO
+========================================= */
+
+/* Panel principal */
+.cart-drawer {
+    display: flex;
+    flex-direction: column;
+
+    width: min(460px, 100%);
+    height: 100dvh;
+    padding: 22px;
+
+    overflow: hidden;
+    background: #fffaf4;
+}
+
+/* Encabezado siempre visible */
+.drawer-header {
+    flex: 0 0 auto;
+    padding-bottom: 16px;
+}
+
+/* Área exclusiva para los productos */
+.cart-lines {
+    flex: 0 0 clamp(150px, 27vh, 220px);
+    min-height: 110px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 10px 5px;
+    scrollbar-width: thin;
+    scrollbar-color: #c99b83 transparent;
+}
+
+/* Tarjeta individual del producto */
+.cart-line {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 3px;
+    border-bottom: 1px solid #eadbd0;
+}
+
+/* Fotografía */
+.cart-line__image {
+    width: 70px;
+    height: 70px;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.cart-line__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Información del producto */
+.cart-line__info {
+    min-width: 0;
+}
+
+.cart-line__info h3 {
+    margin: 0 0 5px;
+    color: #4a2923;
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.cart-line__info p {
+    margin: 0;
+    color: #806c62;
+    font-size: 11px;
+}
+
+/* Cantidades */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 9px;
+}
+
+.quantity-controls button {
+    width: 27px;
+    height: 27px;
+    font-size: 16px;
+}
+
+/* Precio */
+.cart-line__price {
+    align-self: center;
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Formulario y opciones de compra */
+.drawer-footer {
+    flex: 1 1 auto;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 15px 5px 8px 0;
+    border-top: 1px solid var(--line);
+
+    scrollbar-width: thin;
+    scrollbar-color: #c99b83 transparent;
+}
+
+/* Contenedor de datos y pago */
+.checkout-options {
+    margin: 0;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+/* Datos del cliente */
+.customer-form {
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.customer-form input {
+    min-height: 42px;
+}
+
+.customer-form textarea {
+    min-height: 65px;
+}
+
+/* Subtotal */
+.subtotal-row {
+    flex: 0 0 auto;
+    padding: 10px 0;
+    font-size: 13px;
+}
+
+.subtotal-row strong {
+    font-size: 18px;
+}
+
+/* Aviso */
+.drawer-note {
+    flex: 0 0 auto;
+    margin: 3px 0;
+    font-size: 10px;
+}
+
+/* Botón de continuar */
+.checkout-button {
+    flex: 0 0 auto;
+    min-height: 50px;
+    border-radius: 8px;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 640px) {
+
+    .cart-drawer {
+        width: 100%;
+        padding: 18px 16px;
+    }
+
+    .cart-lines {
+        flex-basis: 180px;
+    }
+
+    .cart-line {
+        grid-template-columns: 62px minmax(0, 1fr) auto;
+        gap: 9px;
+    }
+
+    .cart-line__image {
+        width: 62px;
+        height: 62px;
+    }
+
+    .cart-line__info h3 {
+        font-size: 14px;
+    }
+
+    .checkout-options {
+        padding: 13px;
+    }
+}
