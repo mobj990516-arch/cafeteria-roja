@@ -365,6 +365,68 @@ confirmOrderButton.addEventListener("click", async () => {
     }
 
 });
+//script para el formulario de datos del cliente
+// ======================================
+// RECORDAR DATOS DEL CLIENTE - ROJA TAZA
+// ======================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const nameInput = document.getElementById("customerName");
+    const phoneInput = document.getElementById("customerPhone");
+    const notesInput = document.getElementById("customerNotes");
+    const rememberCheckbox = document.getElementById("rememberCustomerData");
+
+    const STORAGE_KEY = "rojaTazaCustomerData";
+
+    // Recuperar información guardada
+    const savedData = localStorage.getItem(STORAGE_KEY);
+
+    if (savedData) {
+        const customer = JSON.parse(savedData);
+
+        nameInput.value = customer.name || "";
+        phoneInput.value = customer.phone || "";
+        notesInput.value = customer.notes || "";
+
+        rememberCheckbox.checked = true;
+    }
+
+    // Guardar información
+    function saveCustomerData() {
+
+        if (rememberCheckbox.checked) {
+
+            const customer = {
+                name: nameInput.value.trim(),
+                phone: phoneInput.value.trim(),
+                notes: notesInput.value.trim()
+            };
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(customer)
+            );
+
+        } else {
+
+            localStorage.removeItem(STORAGE_KEY);
+
+        }
+    }
+
+    // Actualizar información cuando el cliente escribe
+    [nameInput, phoneInput, notesInput].forEach(input => {
+
+        input.addEventListener("input", saveCustomerData);
+
+    });
+
+    // Activar o desactivar el almacenamiento
+    rememberCheckbox.addEventListener("change", saveCustomerData);
+
+});
+
 
 
 loadMenu();
